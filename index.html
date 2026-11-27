@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Integrated Language Services | TOEFL iBT Listening Practice - 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#066b6b;      /* header bar */
+  --aqua:#00e0c3;      /* table header */
+  --aqua-soft:#e4faf6; /* selected option */
+  --ink:#2b2b2b;
+  --muted:#5f6b6b;
+  --line:#dcdcdc;
+  --good:#1b6e45; --bad:#a82f2f; --good-bg:#e6f4ec; --bad-bg:#fbeaea;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Open Sans",Arial,Helvetica,sans-serif; background:#fff; color:var(--ink); font-size:16px; line-height:1.55; min-height:100vh}
+header.top{
+  background:var(--teal); color:#fff; height:56px; padding:0 22px;
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+}
+.brand{font-weight:700; font-size:19px; letter-spacing:.2px}
+.tools{display:flex; align-items:center; gap:12px; position:relative}
+.pill{
+  font:inherit; font-weight:600; font-size:15px; cursor:pointer; border-radius:22px; padding:6px 20px;
+  display:inline-flex; align-items:center; gap:6px; line-height:1.4;
+}
+.pill.outline{background:transparent; color:#fff; border:2px solid #fff}
+.pill.white{background:#fff; color:var(--teal); border:2px solid #fff}
+.pill.solid{background:var(--teal); color:#fff; border:2px solid var(--teal)}
+.pill.line{background:#fff; color:var(--teal); border:2px solid var(--teal)}
+.pill:disabled{opacity:.45; cursor:not-allowed}
+.pill svg{width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round}
+#volPop{
+  position:absolute; top:46px; right:0; background:#fff; color:var(--ink); border:1px solid var(--line);
+  padding:12px 16px; border-radius:6px; box-shadow:0 2px 8px rgba(0,0,0,.18); width:200px; z-index:10;
+}
+#volPop input{width:100%; accent-color:var(--teal)}
+.sub{max-width:760px; margin:0 auto; padding:14px 24px 0; display:flex; justify-content:space-between; font-size:15px; color:var(--ink)}
+main{max-width:760px; margin:0 auto; padding:30px 24px 80px}
+h1{font-size:23px; font-weight:400; margin:0 0 22px; padding-bottom:12px; border-bottom:1px solid var(--line)}
+h2{font-size:20px; font-weight:600; margin:34px 0 10px}
+h3{font-size:16px; font-weight:700; margin:20px 0 4px}
+p{margin:0 0 14px}
+.muted{color:var(--muted)}
+:focus-visible{outline:3px solid var(--teal); outline-offset:2px}
+#main:focus{outline:none}
+
+/* tables like the original sampler */
+table{border-collapse:collapse; width:100%; font-size:15px; border:2px solid #000; margin:6px 0 16px}
+th{background:var(--aqua); text-align:left; padding:5px 10px; border:1px solid #000; font-weight:600}
+td{padding:6px 10px; border:1px solid #000; vertical-align:top}
+td.num,th.num{text-align:right; white-space:nowrap}
+
+label.field{display:block; font-weight:600; margin:22px 0 6px}
+input[type=text]{width:100%; max-width:360px; font:inherit; padding:9px 12px; border:1px solid #8a8a8a; border-radius:4px}
+input[aria-invalid=true]{border-color:var(--bad); outline:2px solid var(--bad)}
+
+/* audio */
+.player{display:flex; align-items:center; gap:14px; margin:0 0 24px; flex-wrap:wrap}
+.player .status{font-size:15px; color:var(--muted)}
+.player .status.err{color:var(--bad)}
+
+/* options */
+.prompt{font-size:17px; font-weight:600; margin:0 0 16px}
+.opts{display:grid; gap:8px}
+.opt{
+  display:flex; gap:12px; align-items:flex-start; width:100%; text-align:left; font:inherit; color:var(--ink);
+  background:#fff; border:1px solid #b9b9b9; border-radius:4px; padding:11px 14px; cursor:pointer;
+}
+.opt:hover{border-color:var(--teal)}
+.opt .dot{flex:none; width:20px; height:20px; margin-top:2px; border-radius:50%; border:2px solid #6b6b6b}
+.opt[aria-checked=true]{border-color:var(--teal); background:var(--aqua-soft)}
+.opt[aria-checked=true] .dot{border-color:var(--teal); background:radial-gradient(var(--teal) 0 45%, #fff 50%)}
+
+/* results */
+.score-row{display:flex; gap:18px; align-items:baseline; flex-wrap:wrap; margin:0 0 6px}
+.big{font-size:48px; font-weight:700; line-height:1.1; color:var(--teal)}
+.fb .item{margin:0 0 12px}
+.fb .item b{display:block}
+.note{border-left:4px solid var(--teal); background:var(--aqua-soft); padding:9px 14px; margin:0 0 16px; font-size:15px}
+.actions{display:flex; gap:12px; flex-wrap:wrap; margin:22px 0}
+.review-q{border-top:1px solid var(--line); padding:14px 0}
+.review-q .qtext{font-weight:600; margin-bottom:6px}
+.ans{padding:7px 12px; border-radius:4px; margin:5px 0; font-size:15px}
+.ans.ok{background:var(--good-bg); color:var(--good)}
+.ans.no{background:var(--bad-bg); color:var(--bad)}
+.ans.key{background:var(--aqua-soft)}
+.tag{font-size:14px; color:var(--muted)}
+details{margin:8px 0}
+summary{cursor:pointer; font-weight:600; color:var(--teal)}
+pre.tx{white-space:pre-wrap; font:inherit; font-size:15px; background:#f4f6f6; padding:12px 14px; border-radius:4px; margin:8px 0 0}
+@media (max-width:560px){ .brand{font-size:16px} .pill{padding:5px 14px} .big{font-size:40px} }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">Integrated Language Services</div>
+  <div class="tools">
+    <button class="pill outline" id="volBtn" type="button" aria-expanded="false" aria-controls="volPop">
+      Volume
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>
+    </button>
+    <div id="volPop" hidden>
+      <label for="volRange" class="muted" style="font-size:14px">Audio volume</label>
+      <input id="volRange" type="range" min="0" max="1" step="0.05" value="1">
+    </div>
+    <button class="pill white" id="act" type="button" hidden></button>
+  </div>
+</header>
+<div class="sub"><span>Listening</span><span id="count"></span></div>
+<main id="main" tabindex="-1"></main>
+
+<script>
+/* ============ SETTINGS (edit these) ============ */
+const AUDIO_BASE = "";        // folder holding the mp3 files, e.g. "audio/". Empty = same folder as index.html
+const ALLOW_REPLAY = false;   // true lets students replay each audio (the real test plays once)
+
+// Practice profiles by percent correct (an approximation, not an official TOEFL score)
+const PROFILES = [
+  { min:90, label:"C1–C2 (bands 5–6)",
+    text:"You get main ideas and most details. When errors remain, they tend to involve implied attitude, the purpose of an example, or a detail lost while taking notes.",
+    next:"Keep this level steady with a full timed mock test every week or two." },
+  { min:70, label:"B2 (bands 4–4.5)",
+    text:"You handle clear campus conversations and announcements. Academic talks and indirect replies are where points get lost, and options that repeat words from the audio can be tempting.",
+    next:"Train paraphrasing: state the key point in your own words before reading the options, and treat word-for-word echoes as a warning sign." },
+  { min:50, label:"B1 (bands 3–3.5)",
+    text:"You follow everyday exchanges when speech is slow and direct, and you usually get the topic of an announcement. Natural speed and longer talks make it harder to keep the thread.",
+    next:"Listen to a short clip daily, write the gist in one line, then replay it with the transcript to find the exact words you missed." },
+  { min:0, label:"A1–A2 (bands 1–2.5)",
+    text:"You recognize familiar words, numbers, and simple questions, but most replies and conversations move too fast to follow.",
+    next:"Build a base with high-frequency spoken vocabulary and slowed-down dialogues with transcripts before attempting timed items." }
+];
+const STRONG = 75;   // percent at or above which a task or skill is praised
+const WEAK = 70;     // percent below which a skill is flagged for work
+/* ================================================ */
+
+const TASKS = {
+  1: { name:"Task 1: Listen and Choose a Response", short:"Listen and Choose a Response",
+       desc:"Select the best, most natural response to a short spoken question or statement.",
+       text:"You will hear a short statement or question. Choose the response that fits best. Each audio plays one time.",
+       praise:"You pick natural replies to short spoken lines.",
+       tip:"For Choose a Response, take no notes. Listen for the speaker's intent, answer, and move on." },
+  2: { name:"Task 2: Conversations", short:"Conversations",
+       desc:"Answer questions about short campus or everyday exchanges between two speakers.",
+       text:"You will hear conversations between two people. Each conversation has two questions. Each audio plays one time.",
+       praise:"You follow what two speakers say and why they say it.",
+       tip:"For Conversations, set up two columns, one per speaker, and jot a few keywords under each." },
+  3: { name:"Task 3: Announcements and Academic Talks", short:"Announcements and Academic Talks",
+       desc:"Answer questions about campus announcements and academic lectures or podcasts.",
+       text:"You will hear announcements and academic talks. Each one has two to four questions. Each audio plays one time.",
+       praise:"You keep track of longer announcements and academic talks.",
+       tip:"For Announcements and Talks, keep a vertical timeline and mark signal words with quick symbols such as →, ≠, e.g." }
+};
+
+/* Feedback language by skill, drawn from the Listening Playbook */
+const COACH = {
+  "Response selection": {
+    gap:"Short replies are where the intent of a line matters most. Before you look at the options, name what the speaker wants in a single word, then choose the reply that answers that intent.",
+    drill:"Practice 10 short reply items a day, naming the speaker's intent before reading the options. In Week 3, drill indirect answers and polite refusals." },
+  "Inference": {
+    praise:"You catch what speakers imply without saying it.",
+    gap:"Implied meaning was missed. Stop an audio clip early and predict the speaker's next line or conclusion, then check yourself.",
+    drill:"Pause practice clips early and predict the next line or the implied conclusion." },
+  "Speaker intent": {
+    praise:"You understand why a speaker says something, not only what was said.",
+    gap:"Figurative or indirect lines need the intent, not the literal words. Pause right after a spoken line and name the speaker's intent in one word.",
+    drill:"Pause immediately after a spoken line and name the speaker's intent in a single word." },
+  "Detail": {
+    praise:"You hold on to specific facts: who, what, when, and why.",
+    gap:"Specific details are slipping away. Note only the essential anchors (who / what / when / where / do), then answer from those keywords.",
+    drill:"Listen once without pausing, then answer from your keywords 30 seconds later." },
+  "Main idea": {
+    praise:"You get the gist and topic of what you hear.",
+    gap:"Summarize each clip in 10 words or fewer right after you hear it, before you look at the questions.",
+    drill:"Summarize every practice clip in 10 words or fewer immediately after listening." },
+  "Purpose": {
+    praise:"You understand why a speaker brings up an example. Questions like “Why does the speaker mention X?” are where many listeners slip.",
+    gap:"Purpose questions ask what an example is doing. As you listen, label each example's job in one or two words (illustrates, contrasts, explains). Phrases like “for instance” usually lead into these questions.",
+    drill:"Listen to one academic talk a day and write the main idea and each example's purpose before viewing the questions." },
+  "Prediction": {
+    praise:"You use closing phrases to anticipate what comes next.",
+    gap:"Listen for wrap-up phrases such as “Next time we'll…” or “I'll discuss… next.” They point directly to the topic that follows.",
+    drill:"Mark wrap-up and preview phrases in your notes when you practice with talks." }
+};
+
+const SETS = [
+  /* ---------- TASK 1 ---------- */
+  { id:"t1q1", task:1, label:"Question 1", audio:"listening1-1.mp3", inline:true,
+    transcript:"Woman: Didn't I just see you in the library an hour ago?",
+    questions:[{ q:"Choose the best response.", skill:"Response selection", a:0, opts:[
+      "As a matter of fact, I was returning a book.","Yes, you can find it in the reference section.",
+      "I don't think I'll have enough time to do that.","Actually, I think I can get there a little earlier."]}]},
+  { id:"t1q2", task:1, label:"Question 2", audio:"listening1-2.mp3", inline:true,
+    transcript:"Man: Where is the nearest bus stop?",
+    questions:[{ q:"Choose the best response.", skill:"Response selection", a:2, opts:[
+      "I nearly missed the bus.","Every 30 minutes.","I can help you find it.","I'll take the subway instead."]}]},
+  { id:"t1q3", task:1, label:"Question 3", audio:"listening1-3.mp3", inline:true,
+    transcript:"Woman: How do I contact customer service?",
+    questions:[{ q:"Choose the best response.", skill:"Response selection", a:1, opts:[
+      "Yes, you're allowed to do that.","Use the convenient chat feature.","No, I don't mind.","They provide good service."]}]},
+  { id:"t1q4", task:1, label:"Question 4", audio:"listening1-4.mp3", inline:true,
+    transcript:"Woman: I'm afraid I'm not available this evening.",
+    questions:[{ q:"Choose the best response.", skill:"Response selection", a:1, opts:[
+      "Oh, that's too early.","How about tomorrow night then?","She arrived this afternoon.","No, that's not necessary."]}]},
+  { id:"t1q5", task:1, label:"Question 5", audio:"listening1-5.mp3", inline:true,
+    transcript:"Man: Isn't the post office open today?",
+    questions:[{ q:"Choose the best response.", skill:"Response selection", a:3, opts:[
+      "No, it's my package.","It's just around the corner!","I think he's come home already.","Let's check the schedule online."]}]},
+
+  /* ---------- TASK 2 ---------- */
+  { id:"t2c1", task:2, label:"Conversation 1", audio:"listening2-1.mp3",
+    transcript:`Woman: Need anything from the supermarket?
+Man: Huh? Aren't we getting ready to go see that play in a few minutes?
+Woman: That's tomorrow.
+Man: Oh. Wow, I'd forget my head if it wasn't screwed on... Guess I don't need to change my clothes after all.
+Woman: So, you weren't planning to prepare dinner?
+Man: No, but I can. What do you want?
+Woman: Just something light and healthy. So, can you go shopping instead?
+Man: Yeah, sure. How about salmon and salad? Want anything else?
+Woman: No, that's good. Thanks!`,
+    questions:[
+      { q:"What does the woman imply that she was about to do?", skill:"Inference", a:2,
+        opts:["See a play","Change her clothes","Go shopping","Eat dinner"]},
+      { q:"Why does the man say \"I'd forget my head if it wasn't screwed on\"?", skill:"Speaker intent", a:1,
+        opts:["He forgot what the woman wanted him to buy.","He forgot about the timing of their plans.",
+              "He forgot what they were going to eat for dinner.","He forgot to buy salmon and salad at the supermarket."]}]},
+  { id:"t2c2", task:2, label:"Conversation 2", audio:"listening2-2.mp3",
+    transcript:`Man: Did you see the maintenance request about the air-conditioning?
+Woman: Yes, I called the technician this morning. They said someone should be here shortly.
+Man: That's a relief. It's getting uncomfortably warm in here.
+Woman: I know—I called as soon as I noticed. Hopefully, it's just a minor issue and they can get it working again without too much delay. In the meantime, why don't you go out to lunch early? Maybe it'll be better when you get back.`,
+    questions:[
+      { q:"Why did the woman call a technician?", skill:"Detail", a:1,
+        opts:["An air-conditioner is leaking.","A room is too hot.","An elevator needs maintenance.","A window will not open."]},
+      { q:"What does the woman suggest the man do?", skill:"Detail", a:3,
+        opts:["Finish an assignment early","Wait for a service agent","Open a door","Take a break early"]}]},
+  { id:"t2c3", task:2, label:"Conversation 3", audio:"listening2-3.mp3",
+    transcript:`Man: I'm trying to decide whether to get a smartphone or a tablet. What do you think?
+Woman: It depends on what you need it for. If you want something portable and easy to use on the go, a smartphone is better.
+Man: That's true. But I like the larger screen on a tablet for watching videos and reading.
+Woman: In that case...
+Man: I better think about it some more.`,
+    questions:[
+      { q:"What is the man trying to decide between?", skill:"Detail", a:1,
+        opts:["A laptop and a smartphone","A smartphone and a tablet","A tablet and a desktop computer","A smartphone and a smartwatch"]},
+      { q:"What reason does the woman give for her suggestion?", skill:"Detail", a:1,
+        opts:["The device is cheaper.","The device is easier to use on the go.","The device has a larger screen.","The device has better battery life."]}]},
+
+  /* ---------- TASK 3 ---------- */
+  { id:"t3a1", task:3, label:"Announcement 1", audio:"listening3-1.mp3",
+    transcript:`Man: Good afternoon, everyone. I am excited to inform you that Dr. Cynthia Palmer, a renowned expert in environmental science, will be giving a guest lecture next Monday at 2 PM in Waldman Auditorium. Dr. Palmer will discuss the latest advancements in sustainable energy solutions and their impact on global climate change. Due to her popularity and the high interest in her work, I highly recommend arriving early to secure a seat.`,
+    questions:[
+      { q:"What is the announcement about?", skill:"Main idea", a:0,
+        opts:["A guest lecture","A different location for a class","Requirements for a class","A new university science course"]},
+      { q:"Why does the professor mention Dr. Palmer's popularity?", skill:"Purpose", a:3,
+        opts:["To encourage students to read her work","To indicate why she was invited to the university",
+              "To compare her to other invited experts","To explain why students should arrive early"]}]},
+  { id:"t3t1", task:3, label:"Academic Talk 1", audio:"listening3-2.mp3",
+    transcript:`Podcast Host: Did you see that new thriller movie that came out last week? I did and loved it. The action, the plot twists... I was totally captivated. Time just flew by. Not a single thought occurred to me that was unrelated to the movie. What I experienced is what psychologists call hard fascination. Hard fascination means intense focus and concentration. Whether it's TV programs, video games... hard fascination is all too easy to come by in this modern world.
+
+There's another type of fascination—soft fascination. There's still effortless attention, meaning that no special effort is required for you to stay focused, but there's still room for other thoughts. When I take a walk in the park and look at the flowers and trees, for example, I might be thinking in the back of my mind about my dinner plans.
+
+Now, one thing to know is hard fascination causes mental fatigue. The mind is so intensely focused that it gets tired fast. What follows mental fatigue? You might find yourself easily distracted, irritable, and stressed. Soft fascination, in contrast, engages a different part of the brain—the DMN, or Default Mode Network, which soothes the mind and helps combat mental fatigue. So next time you feel like your mind is on overload, turn off the TV, put down your phone. Take a walk, or simply sit and stare at the clouds.`,
+    questions:[
+      { q:"What is the topic of the talk?", skill:"Main idea", a:2,
+        opts:["How psychologists study attention","How to keep the mind focused","Two types of fascination","The benefits of hard fascination"]},
+      { q:"Why does the speaker mention a movie?", skill:"Purpose", a:1,
+        opts:["To compare different types of movies","To introduce a concept in psychology",
+              "To explain how movies affect emotions","To encourage listeners to watch more movies"]},
+      { q:"What does the speaker say about her walk in the park?", skill:"Detail", a:1,
+        opts:["It is similar to her experience watching a good movie.","Her mind has space for thoughts unrelated to nature.",
+              "She needs to put in special effort to stay focused on flowers and trees.","She gets mental fatigue from her mind engaging in hard fascination."]},
+      { q:"What does the speaker say about Default Mode Network?", skill:"Detail", a:0,
+        opts:["It is involved in soft fascination.","It leads to irritability and stress.","It is easily tired from overuse.","Its effect is unknown to psychologists."]}]},
+  { id:"t3a2", task:3, label:"Announcement 2", audio:"listening3-3.mp3",
+    transcript:`Man: Attention everyone! The student lounge will be closed tomorrow from one P.M. to three P.M. for maintenance. We will be repairing a broken pipe in the ceiling. We apologize for any inconvenience this may cause. Please plan accordingly and consider using the library or the campus café during this time.`,
+    questions:[
+      { q:"What is the main purpose of the announcement?", skill:"Main idea", a:0,
+        opts:["To inform students about a schedule change","To announce new lounge amenities",
+              "To notify students of a new facility","To encourage students to use the lounge more"]},
+      { q:"What should students do during the closure?", skill:"Detail", a:2,
+        opts:["Wait in the lounge","Assist with the maintenance","Use alternate spaces","Visit the library website"]}]},
+  /* Academic Talk 2: add "listening3-4.mp3" next to index.html and it will work. */
+  { id:"t3t2", task:3, label:"Academic Talk 2", audio:"listening3-4.mp3",
+    transcript:`Professor: An ecological footprint is a measure of the environmental impact of an individual, community, or country. It calculates the amount of natural resources consumed and the waste generated by human activities, usually expressed in global hectares. By comparing ecological footprints, we can understand how different lifestyles and practices contribute to resource depletion and environmental degradation. For instance, the ecological footprint of someone living in a developed country is typically larger than that of someone living in a developing country, mainly due to higher consumption levels and waste production. Factors such as energy use, transportation, food consumption, and housing play significant roles in determining the size of an ecological footprint. Understanding ecological footprints is crucial for promoting sustainability. It helps identify areas where changes can be made to reduce environmental impact. For example, if you consume locally produced foods, you'll likely reduce your ecological footprint because less energy will be used for transporting that food. Governments and organizations can use ecological footprint data to develop policies aimed at achieving sustainable development. I'll discuss some examples of that next.`,
+    questions:[
+      { q:"What is the main topic of the talk?", skill:"Main idea", a:1,
+        opts:["Changes in consumption in societies over time","A measure of environmental impact",
+              "Environmentally damaging activities","The role of governments in sustainability"]},
+      { q:"Why does the speaker mention developed and developing countries?", skill:"Purpose", a:2,
+        opts:["To contradict a theory related to the ecological footprint","To show that resource depletion can be similar regardless of lifestyle",
+              "To illustrate the usefulness of comparing ecological footprints","To point out that production efficiency reduces the ecological footprint"]},
+      { q:"What does the speaker mention as a way that people can reduce their ecological footprint?", skill:"Detail", a:3,
+        opts:["By disposing of waste appropriately","By joining an environmental organization",
+              "By using environmentally friendly forms of transportation","By eating locally produced food"]},
+      { q:"What will the speaker most likely discuss next?", skill:"Prediction", a:0,
+        opts:["How information about ecological footprints has been used in creating policies","How data about ecological footprints has been collected",
+              "Why the idea of ecological footprint is often misunderstood","Why sustainable development can be difficult to achieve"]}]}
+];
+
+/* ---------- build step list ---------- */
+const steps = [];
+let lastTask = 0;
+SETS.forEach(s => {
+  if (s.task !== lastTask) { steps.push({type:"intro", task:s.task}); lastTask = s.task; }
+  s.questions.forEach((q, qi) => { q.id = s.id + "-" + qi; q.set = s; q.n = qi + 1; });
+  if (s.inline) steps.push({type:"q", set:s, q:s.questions[0], inline:true});
+  else {
+    steps.push({type:"listen", set:s});
+    s.questions.forEach(q => steps.push({type:"q", set:s, q}));
+  }
+});
+const ALLQ = SETS.flatMap(s => s.questions);
+const TOTAL = ALLQ.length;
+
+/* ---------- state ---------- */
+let idx = -1;                 // -1 = start screen
+let student = "";
+let startedAt = null;
+let volume = 1;
+let currentAudio = null;
+const answers = {};           // question id -> chosen option index
+const failedSets = new Set(); // set ids whose audio did not load (not scored)
+let actHandler = null;
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+function h(tag, props = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k === "class") e.className = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if (v === true) e.setAttribute(k, "");
+    else if (v !== false && v != null) e.setAttribute(k, v);
+  }
+  kids.flat().forEach(c => { if (c == null || c === false) return; e.append(c.nodeType ? c : document.createTextNode(c)); });
+  return e;
+}
+const L = i => String.fromCharCode(65 + i);
+const CHEV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+function stopAudio() { if (currentAudio) { currentAudio.pause(); currentAudio = null; } }
+function fmt(t) { return isFinite(t) ? Math.floor(t/60) + ":" + String(Math.floor(t%60)).padStart(2,"0") : "0:00"; }
+function firstName() { return student.split(/\s+/)[0] || "there"; }
+
+function setAction(label, fn, enabled = true) {
+  const b = $("#act");
+  b.hidden = false; b.disabled = !enabled;
+  b.innerHTML = ""; b.append(document.createTextNode(label)); b.insertAdjacentHTML("beforeend", CHEV);
+  actHandler = fn;
+}
+function hideAction() { $("#act").hidden = true; actHandler = null; }
+$("#act").addEventListener("click", () => { if (actHandler) actHandler(); });
+
+/* volume control */
+$("#volBtn").addEventListener("click", () => {
+  const pop = $("#volPop"); pop.hidden = !pop.hidden;
+  $("#volBtn").setAttribute("aria-expanded", String(!pop.hidden));
+});
+$("#volRange").addEventListener("input", e => { volume = +e.target.value; if (currentAudio) currentAudio.volume = volume; });
+document.addEventListener("click", e => {
+  if (!e.target.closest(".tools")) { $("#volPop").hidden = true; $("#volBtn").setAttribute("aria-expanded", "false"); }
+});
+
+function updateCount() {
+  const el = $("#count");
+  if (idx < 0 || idx >= steps.length) { el.textContent = ""; return; }
+  const done = steps.slice(0, idx).filter(s => s.type === "q").length;
+  const n = steps[idx].type === "q" ? done + 1 : Math.min(done + 1, TOTAL);
+  el.textContent = "Question " + n + " of " + TOTAL;
+}
+
+/* ---------- audio player ---------- */
+function makePlayer(set, onDone) {
+  const audio = new Audio(AUDIO_BASE + set.audio);
+  audio.preload = "auto"; audio.volume = volume;
+  currentAudio = audio;
+  const btn = h("button", {class:"pill solid", type:"button"}, "Play audio");
+  const status = h("span", {class:"status", "aria-live":"polite"}, ALLOW_REPLAY ? "Press Play when you are ready." : "Press Play when you are ready. The audio plays once.");
+  const node = h("div", {class:"player"}, btn, status);
+  let finished = false;
+
+  const finish = err => {
+    if (finished) return; finished = true;
+    if (err) {
+      failedSets.add(set.id);
+      status.textContent = "The audio file “" + set.audio + "” could not be loaded. Tell your teacher, then continue.";
+      status.classList.add("err");
+    } else {
+      status.textContent = ALLOW_REPLAY ? "Finished. You may replay." : "Audio finished.";
+    }
+    if (ALLOW_REPLAY && !err) { btn.disabled = false; btn.textContent = "Replay"; finished = false; }
+    onDone && onDone(!!err);
+  };
+  btn.addEventListener("click", () => {
+    btn.disabled = true; btn.textContent = "Playing…";
+    audio.currentTime = 0;
+    audio.play().then(() => { status.textContent = "Playing…"; }).catch(() => finish(true));
+  });
+  audio.addEventListener("timeupdate", () => { if (!finished) status.textContent = "Playing… " + fmt(audio.currentTime) + " / " + fmt(audio.duration); });
+  audio.addEventListener("ended", () => finish(false));
+  audio.addEventListener("error", () => finish(true));
+  return node;
+}
+
+/* ---------- screens ---------- */
+function render() {
+  stopAudio();
+  const main = $("#main");
+  main.replaceChildren();
+  updateCount();
+  if (idx < 0) renderStart(main);
+  else if (idx >= steps.length) renderResults(main);
+  else { const st = steps[idx]; ({intro:renderIntro, listen:renderListen, q:renderQ})[st.type](main, st); }
+  window.scrollTo(0, 0);
+  main.focus({preventScroll:true});
+}
+function next() { idx++; render(); }
+
+function renderStart(main) {
+  const name = h("input", {type:"text", id:"name", autocomplete:"name", placeholder:"First and last name", value:student});
+  const begin = () => {
+    student = name.value.trim();
+    if (!student) { name.setAttribute("aria-invalid", "true"); name.focus(); return; }
+    startedAt = new Date(); idx = 0; render();
+  };
+  setAction("Begin", begin);
+  name.addEventListener("keydown", e => { if (e.key === "Enter") begin(); });
+  main.append(
+    h("h1", {}, "TOEFL iBT Listening Practice - 3"),
+    h("p", {}, "In this practice test, you will answer " + TOTAL + " listening questions to demonstrate how well you understand spoken English in campus and academic settings. There are three types of tasks in the listening section."),
+    h("table", {},
+      h("tr", {}, h("th", {}, "Type of Task"), h("th", {}, "Description")),
+      [1,2,3].map(k => h("tr", {}, h("td", {}, TASKS[k].short), h("td", {}, TASKS[k].desc)))),
+    h("p", {}, ALLOW_REPLAY ? "You can replay each audio." : "Each audio plays only once, and you cannot go back to a previous question. Use headphones."),
+    h("label", {class:"field", for:"name"}, "Your name"),
+    name);
+}
+
+function renderIntro(main, st) {
+  const t = TASKS[st.task];
+  setAction("Continue", next);
+  main.append(h("h1", {}, t.name), h("p", {}, t.text));
+}
+
+function renderListen(main, st) {
+  setAction("Continue", next, false);
+  main.append(
+    h("h1", {}, st.set.label),
+    h("p", {}, "Listen carefully. The questions appear after the audio ends."),
+    makePlayer(st.set, () => setAction("Continue", next, true)));
+}
+
+function renderQ(main, st) {
+  const q = st.q;
+  const isLast = steps.slice(idx + 1).every(s => s.type !== "q");
+  const label = isLast ? "Finish" : "Next";
+  setAction(label, next, answers[q.id] != null);
+  const list = h("div", {class:"opts", role:"radiogroup", "aria-label":"Answer choices"});
+  q.opts.forEach((text, i) => {
+    const b = h("button", {class:"opt", type:"button", role:"radio", "aria-checked":"false"}, h("span", {class:"dot"}), h("span", {}, text));
+    b.addEventListener("click", () => {
+      answers[q.id] = i;
+      [...list.children].forEach((c, j) => c.setAttribute("aria-checked", j === i ? "true" : "false"));
+      setAction(label, next, true);
+    });
+    list.append(b);
+  });
+  main.append(h("h1", {}, st.set.label));
+  if (st.inline) main.append(makePlayer(st.set));
+  main.append(h("p", {class:"prompt"}, q.q), list);
+}
+
+/* ---------- scoring helpers ---------- */
+const scored = () => ALLQ.filter(q => !failedSets.has(q.set.id));
+function stats(list) {
+  const c = list.filter(q => answers[q.id] === q.a).length;
+  return {c, n:list.length, pct: list.length ? Math.round(c / list.length * 100) : 0};
+}
+function groupBy(list, fn) {
+  const m = new Map();
+  list.forEach(q => { const k = fn(q); if (!m.has(k)) m.set(k, []); m.get(k).push(q); });
+  return m;
+}
+const where = q => q.set.label + (q.set.inline ? "" : ", question " + q.n);
+
+/* Does the pick echo the audio more than the correct answer does? */
+function echoMisses(list) {
+  const STOP = new Set(["that","this","with","have","from","they","will","what","your","there","about","would","could","their","been","were","when","then","than","into","some","just","also","like"]);
+  let echo = 0, misses = 0;
+  list.forEach(q => {
+    const a = answers[q.id];
+    if (a == null || a === q.a) return;
+    misses++;
+    const heard = new Set(q.set.transcript.toLowerCase().match(/[a-z']+/g) || []);
+    const overlap = opt => {
+      const w = (opt.toLowerCase().match(/[a-z']+/g) || []).filter(x => x.length >= 4 && !STOP.has(x));
+      return w.length ? w.filter(x => heard.has(x)).length / w.length : 0;
+    };
+    if (overlap(q.opts[a]) > overlap(q.opts[q.a]) + 0.15) echo++;
+  });
+  return {echo, misses};
+}
+
+function profileFor(pct) { return PROFILES.find(p => pct >= p.min); }
+
+function strengths(SQ) {
+  const out = [];
+  groupBy(SQ, q => q.set.task).forEach((v, k) => {
+    const s = stats(v);
+    if (s.n >= 2 && s.pct >= STRONG) out.push({title: TASKS[k].short + ": " + s.c + " of " + s.n + " correct", text: TASKS[k].praise});
+  });
+  groupBy(SQ, q => q.skill).forEach((v, k) => {
+    if (k === "Response selection") return; // same items as Task 1
+    const s = stats(v);
+    if (s.n >= 2 && s.pct >= STRONG) out.push({title: k + ": " + s.c + " of " + s.n + " correct", text: COACH[k].praise});
+  });
+  return out;
+}
+function gaps(SQ) {
+  const arr = [];
+  groupBy(SQ, q => q.skill).forEach((v, k) => {
+    const s = stats(v);
+    if (s.pct < WEAK) arr.push({k, s, missed: v.filter(q => answers[q.id] !== q.a)});
+  });
+  return arr.sort((a, b) => a.s.pct - b.s.pct).slice(0, 3);
+}
+
+/* ---------- results ---------- */
+function summaryText() {
+  const SQ = scored(), t = stats(SQ);
+  const lines = [student + " | Integrated Language Services | TOEFL iBT Listening Practice - 3 | " + (startedAt || new Date()).toLocaleDateString(),
+    "Total: " + t.c + "/" + t.n + " (" + t.pct + "%)"];
+  groupBy(SQ, q => q.set.task).forEach((v, k) => { const s = stats(v); lines.push("Task " + k + ": " + s.c + "/" + s.n + " (" + s.pct + "%)"); });
+  groupBy(SQ, q => q.skill).forEach((v, k) => { const s = stats(v); lines.push(k + ": " + s.c + "/" + s.n); });
+  return lines.join("\n");
+}
+function csv() {
+  const esc = v => '"' + String(v).replace(/"/g, '""') + '"';
+  const rows = [["student","date","task","item","question","skill","student_answer","correct_answer","correct","scored"]];
+  ALLQ.forEach(q => {
+    const a = answers[q.id];
+    rows.push([student, (startedAt || new Date()).toISOString().slice(0,10), q.set.task, where(q), q.q, q.skill,
+      a == null ? "" : L(a) + ". " + q.opts[a], L(q.a) + ". " + q.opts[q.a], a === q.a ? 1 : 0, failedSets.has(q.set.id) ? 0 : 1]);
+  });
+  return rows.map(r => r.map(esc).join(",")).join("\n");
+}
+function metricTable(first, rows) {
+  const t = h("table", {}, h("tr", {}, h("th", {}, first), h("th", {class:"num"}, "Correct"), h("th", {class:"num"}, "Percent")));
+  rows.forEach(([label, s]) => t.append(h("tr", {}, h("td", {}, label), h("td", {class:"num"}, s.c + " of " + s.n), h("td", {class:"num"}, s.pct + "%"))));
+  return t;
+}
+
+function renderResults(main) {
+  hideAction();
+  const SQ = scored(), t = stats(SQ), fn = firstName();
+  const prof = profileFor(t.pct);
+  const good = strengths(SQ), work = gaps(SQ);
+  const ec = echoMisses(SQ);
+  const fb = h("div", {class:"fb"});
+
+  main.append(h("h1", {}, "Your results"));
+  main.append(h("p", {class:"muted"}, student + " · " + (startedAt || new Date()).toLocaleDateString()));
+  if (failedSets.size) {
+    const names = SETS.filter(s => failedSets.has(s.id)).map(s => s.label).join(", ");
+    main.append(h("div", {class:"note"}, "The audio did not load for " + names + ". Those questions are not scored and are left out of the feedback below."));
+  }
+  main.append(h("div", {class:"score-row"}, h("span", {class:"big"}, t.c + " of " + t.n), h("span", {class:"muted"}, t.pct + "% correct")));
+  main.append(h("p", {}, fn + ", your results most resemble the " + prof.label + " listening profile. " + prof.text));
+  main.append(h("p", {class:"tag"}, "This is a rough guide from a short practice test, not an official TOEFL score."));
+
+  main.append(h("h2", {}, "Results by task"));
+  main.append(metricTable("Task", [...groupBy(SQ, q => q.set.task).entries()].map(([k, v]) => [TASKS[k].short, stats(v)])));
+  main.append(h("h2", {}, "Results by question type"));
+  main.append(metricTable("Question type", [...groupBy(SQ, q => q.skill).entries()].sort((a, b) => stats(b[1]).pct - stats(a[1]).pct).map(([k, v]) => [k, stats(v)])));
+  main.append(h("p", {class:"tag"}, "Question types with only one item (inference, speaker intent, prediction) are a hint, not a measure."));
+
+  /* what went well */
+  fb.append(h("h2", {}, "What went well"));
+  if (good.length) {
+    good.forEach(g => fb.append(h("div", {class:"item"}, h("b", {}, g.title), g.text)));
+  } else {
+    fb.append(h("p", {}, "No task or question type reached " + STRONG + "% this time, so the tables above show where to begin."));
+  }
+  if (!ALLOW_REPLAY) fb.append(h("p", {}, "You also answered after a single play of each audio. That matches real test conditions, so this score is a fair baseline."));
+
+  /* what to work on */
+  fb.append(h("h2", {}, "What to work on"));
+  if (!work.length) {
+    fb.append(h("p", {}, "No question type fell below " + WEAK + "%. " + prof.next));
+  } else {
+    work.forEach(g => {
+      const c = COACH[g.k];
+      fb.append(h("div", {class:"item"},
+        h("b", {}, g.k + ": " + g.s.c + " of " + g.s.n + " correct"),
+        c.gap,
+        h("div", {class:"tag"}, "Missed: " + g.missed.map(where).join("; "))));
+    });
+  }
+  if (ec.misses >= 2 && ec.echo >= 2) {
+    fb.append(h("div", {class:"item"},
+      h("b", {}, "Choosing the option that sounds like the audio"),
+      "In " + ec.echo + " of your " + ec.misses + " misses, the answer you chose repeated more words from the recording than the correct answer did. Distractors often echo the audio, while the right answer puts the idea in different words. State the point in your own words first, then match meaning to the options."));
+  }
+  groupBy(SQ, q => q.set.task).forEach((v, k) => {
+    const s = stats(v);
+    if (s.n >= 2 && s.pct < WEAK) fb.append(h("div", {class:"item"}, h("b", {}, TASKS[k].short + ": " + s.c + " of " + s.n + " correct"), TASKS[k].tip));
+  });
+
+  /* next steps */
+  fb.append(h("h2", {}, "Next steps"));
+  const steps2 = [
+    "Log every miss below by task type and cause: misheard words, lost detail, misread intent, or a tempting echo of the audio. Use the transcripts only now, after your single play.",
+    work.length ? COACH[work[0].k].drill + " (Focus: " + work[0].k + ".)" : prof.next,
+    "Repeat a full timed set in one to two weeks and compare the question-type table above. Treat every question as a scoring item, including the first one."
+  ];
+  fb.append(h("ul", {}, steps2.map(s => h("li", {style:"margin-bottom:6px"}, s))));
+  main.append(fb);
+
+  const copyBtn = h("button", {class:"pill line", type:"button", onclick:async () => {
+    try { await navigator.clipboard.writeText(summaryText()); copyBtn.textContent = "Copied"; }
+    catch { copyBtn.textContent = "Copy failed"; }
+    setTimeout(() => copyBtn.textContent = "Copy summary", 1800);
+  }}, "Copy summary");
+  const dlBtn = h("button", {class:"pill solid", type:"button", onclick:() => {
+    const url = URL.createObjectURL(new Blob([csv()], {type:"text/csv"}));
+    const a = h("a", {href:url, download:"ILS-TOEFL-Listening-3-" + student.replace(/\s+/g, "_") + ".csv"});
+    document.body.append(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+  }}, "Download results (CSV)");
+  main.append(h("div", {class:"actions"}, dlBtn, copyBtn));
+
+  /* review */
+  main.append(h("h2", {}, "Review"));
+  SETS.forEach(s => {
+    main.append(h("h3", {}, TASKS[s.task].short + " · " + s.label));
+    const skipped = failedSets.has(s.id);
+    s.questions.forEach((q, qi) => {
+      const a = answers[q.id], ok = a === q.a;
+      const box = h("div", {class:"review-q"},
+        h("div", {class:"qtext"}, s.inline ? "Heard: " + s.transcript.replace(/^(Man|Woman): /, "") : (qi + 1) + ". " + q.q));
+      if (skipped) {
+        box.append(h("div", {class:"ans key"}, "Not scored: the audio did not load. Correct answer: " + L(q.a) + ". " + q.opts[q.a]));
+      } else {
+        box.append(h("div", {class:"ans " + (ok ? "ok" : "no")}, "Your answer: " + (a == null ? "No answer" : L(a) + ". " + q.opts[a])));
+        if (!ok) box.append(h("div", {class:"ans key"}, "Correct answer: " + L(q.a) + ". " + q.opts[q.a]));
+      }
+      box.append(h("div", {class:"tag"}, q.skill));
+      main.append(box);
+    });
+    if (!s.inline) main.append(h("details", {}, h("summary", {}, "Show transcript"), h("pre", {class:"tx"}, s.transcript)));
+  });
+  main.append(h("div", {class:"actions"}, h("button", {class:"pill line", type:"button", onclick:() => location.reload()}, "Take the test again")));
+}
+
+render();
+</script>
+</body>
+</html>
